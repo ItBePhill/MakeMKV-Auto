@@ -116,7 +116,7 @@ def WaitForDisc():
                 if "Failed to Open Disc, is one inserted?" in exc.args:
                     print("Couldn't Find Disc")
                 else:
-                    UI.logMsg(exc.args)
+                    UI.logMsg(" ".join(str(arg) for arg in exc.args))
                 continue
                 
             else:

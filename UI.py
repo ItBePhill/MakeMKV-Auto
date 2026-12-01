@@ -4,11 +4,12 @@ import ttkbootstrap as ttk
 import datetime
 from PyTaskbar import TaskbarProgress, ProgressType
 import time
-def truncateStr(string:str, maxLength=400):
+def truncateStr(string, maxLength=400):
+    string = str(string)
     return string if len(string) <= maxLength else string[:maxLength-3] + "..."
 
-def cleanStr(string:str):
-    return string.replace("\n", "").replace("\r", "")
+def cleanStr(string):
+    return str(string).replace("\n", "").replace("\r", "")
         
 
 
@@ -102,7 +103,7 @@ class Updater:
 
 def logMsg(logStr):
     ui = header.ui
-    ui.logStr = logStr
+    ui.logStr = str(logStr)
 def Update(title, subtitle, log, value, mem, maxVal):
         ui = header.ui
         ui.titleStr = title

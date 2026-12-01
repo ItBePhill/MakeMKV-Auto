@@ -73,13 +73,13 @@ def Run(disc:DiscInfo.Disc):
         outbytes = subpr.stdout.readline() # type: ignore | This error is erroneous, the type is not None and therefore is being ignored
         out = outbytes.decode("utf-8")
         if("MSG:5014" in out):
-            currenttitle = UI.cleanStr(f"{out.split(",")[3].split(" ")[1]}")
+            currenttitle = UI.cleanStr(out.split(",")[3].split(" ")[1])
         if("PRGV" in out):
             total = int(UI.cleanStr(out.split(":")[1].split(",")[2]))
             current = int(UI.cleanStr(out.split(":")[1].split(",")[0]))
 
         if out.startswith("MSG:"):
-            log = UI.truncateStr(UI.cleanStr(out.split(",")[3].replace('"', '')), 50)
+            log = UI.truncateStr(UI.cleanStr(out.split(",")[3].replace('"', '')), 75)
         UI.Update(disc.name, f"Saving {currenttitle} of {disc.titles} title(s) to: {disc.path}", log, current, mem, total)
     if not UI.header.running:
         subpr.kill()
@@ -140,8 +140,7 @@ def Start():
     configDefault = r"""[makemkv]
     ; Path to MakeMKV
     ; must be an absolute path
-    ;!! If you are on linux and have installed makemkv via the forum post !!
-    ;!! Leave this as a single backslash (\) as makemkvcon is on the PATH !!
+    ; if makemkv is on the path then leave this will a single forward slash (/)
     makemkv_path = \path\to\makemkv
 
 
@@ -152,7 +151,7 @@ def Start():
 
 
     ; size of read cache
-    makemkv_cache_size = 5000
+    makemkv_cache_size = 10000
 
 
     ; options "--robot --decrypt and --noscan" are always used
@@ -231,19 +230,31 @@ def Start():
     #check if we can find makemkvcon in PATH or in the directory provided
     makemkv_found = False
     if not debug_mode:
-        for name in ["makemkvcon64", "makemkvcon"]:
-            if shutil.which(name):
-                makemkv_config[0] = makemkv_path + name
-                makemkv_found = True
-                break
-            elif shutil.which(f"{makemkv_path}{name}"):
-                makemkv_config[0] = makemkv_path + name
-                makemkv_found = True
-                break
+        import sys
+        if(sys.platform == "win32"):
+            for name in ["makemkvcon64.exe", "makemkvcon.exe"]:
+                if shutil.which(name):
+                    makemkv_config[0] = makemkv_path + name
+                    makemkv_found = True
+                    break
+                elif shutil.which(f"{makemkv_path}{name}"):
+                    makemkv_config[0] = makemkv_path + name
+                    makemkv_found = True
+                    break
+        else:
+            for name in ["makemkvcon64", "makemkvcon"]:
+                            if shutil.which(name):
+                                makemkv_config[0] = makemkv_path + name
+                                makemkv_found = True
+                                break
+                            elif shutil.which(f"{makemkv_path}{name}"):
+                                makemkv_config[0] = makemkv_path + name
+                                makemkv_found = True
+                                break
 
         if not makemkv_found:
             print("Couldn't find MakeMKV, is it installed?")
-            UI.CouldntFindPopup(UI.header.ui.root, makemkv_path)
+            UI.CouldntFindPopup(UI.header.ui.root, f"{makemkv_path}{name}")
             while True:
                 UI._TkUpdate()
     thread = threading.Thread(name="WaitThread", target=WaitForDisc, daemon=True)

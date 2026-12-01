@@ -32,7 +32,7 @@ class UI:
         self.Width:int = 650
         self.Height:int = 170
         #---------- TK ----------
-        self.root = ttk.Window(themename="darkly", alpha=0.99)
+        self.root = ttk.Window(themename="darkly")
         self.root.protocol("WM_DELETE_WINDOW", lambda: ClosePopup(self.root))
 
         self.root.minsize(self.Width,self.Height)
@@ -56,7 +56,7 @@ class UI:
         self.title = ttk.Label(self.titleFrame, textvariable=self._titleVar, font = self.titleFont)
         self.subtitle =  ttk.Label(self.titleFrame, textvariable=self._subtitleVar, font=self.subtitleFont, wraplength=self.Width-40)
         self.pBar = ttk.Progressbar(self.otherFrame, variable=self._pVar, length=self.Width-50, mode="indeterminate")
-        self.log = ttk.Label(self.otherFrame, textvariable = self._logVar, font=self.defaultFont)
+        self.log = ttk.Label(self.otherFrame, textvariable=self._logVar, font=self.defaultFont, wraplength=self.Width-40)
         self.eta = ttk.Label(self.otherFrame, textvariable=self._etaVar, font=self.defaultFont)
         self.elapsed = ttk.Label(self.otherFrame, textvariable=self._elapsedVar, font=self.defaultFont)
         self.mem = ttk.Label(self.otherFrame, textvariable=self._memVar, font=self.defaultFont)
@@ -159,7 +159,7 @@ def CouldntFindPopup(root, path):
     top.position_center()
     frame = ttk.Frame(top)
     title = ttk.Label(frame, text=f"Couldn't find MakeMKV", font=header.ui.titleFont)
-    label = ttk.Label(frame, text=f"path: {path}", font=header.ui.defaultFont)
+    label = ttk.Label(frame, text=f"{path}", font=header.ui.defaultFont)
     frame.pack(anchor="w", padx=10, pady=10, fill="both")
     title.pack(anchor="nw", padx=2, pady=5)
     label.pack(anchor="nw", padx=2, pady=5)
@@ -227,7 +227,7 @@ def _TkUpdate():
                     print(ui.pValue)
 
             ui._pVar.set(ui.pValue)
-            ui._logVar.set(cleanStr(truncateStr(ui.logStr, 50)))
+            ui._logVar.set(cleanStr(truncateStr(ui.logStr, 75)))
             ui._etaVar.set(cleanStr(truncateStr(ui.etaStr)))
             ui._elapsedVar.set(cleanStr(truncateStr(ui.elapsedStr)))
             ui._memVar.set(cleanStr(truncateStr(ui.memStr)))

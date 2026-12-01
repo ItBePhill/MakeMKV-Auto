@@ -1,5 +1,5 @@
 # Make MKV-Auto
-## Automatically finds and then rips blurays and dvds based on options in an ini file
+## Automatically finds and then rips blurays and dvds
 
 
 > [!WARNING]

@@ -1,7 +1,7 @@
 # Make MKV-Auto
 ## Automatically finds and then rips blurays and dvds<br><br>
 
-![](https://raw.githubusercontent.com/ItBePhill/MakeMKV-Auto/refs/heads/main/idlegif.gif)
+![](https://raw.githubusercontent.com/ItBePhill/MakeMKV-Auto/refs/heads/main/newgif.gif)
 
 
 > [!WARNING]
